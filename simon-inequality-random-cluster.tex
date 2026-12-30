@@ -1,0 +1,432 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,longtable,array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Some cases of Simon's inequality for the random-cluster model},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\con}{\leftrightarrow}
+\newcommand{\one}{\mathbf{1}}
+\title{Some cases of Simon's inequality for the random-cluster model}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}}}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Grimmett asked for a version of Simon's correlation inequality for the random-cluster model with cluster weight between $1$ and $2$. Let a set of vertices separate $x$ from $y$. We prove the inequality with coefficient one, in the stronger form of Lieb, when every piece of the side of $x$ either meets the separating set in at most two vertices or is a star; the separating set may have any size. We also prove that on a graph of treewidth at most two the probability that every cluster contains an even number of four marked vertices is at most the sum of the three products of two-point connection probabilities. This gives the inequality for every separating set of three vertices when one side has treewidth at most two.
+\end{abstract}
+\noindent\textbf{Keywords.} Random-cluster model; Potts model; Simon--Lieb inequality; correlation inequalities; treewidth.
+
+\noindent\textbf{MSC 2020.} 60K35; 82B20.
+
+\section{Introduction}\label{s:intro}
+We prove Simon's correlation inequality (notation is listed in the \hyperref[app:notation]{table at the end}), with coefficient one, for the random-cluster model with cluster weight between $1$ and $2$ when the side of one of the two vertices has a restricted form: either its pieces meet the separating set at most twice or are stars, and the separating set has any size, or it has treewidth at most two, and the separating set has three vertices.
+
+\leavevmode\phantomsection\label{par:model}%
+Let $G=(V,E)$ be a finite graph, possibly with parallel edges, with edge weights $\rho_e\ge 0$ for $e\in E$, and let $q\ge 1$. The free random-cluster measure $\phi_G$ gives a set $\omega\subseteq E$ of open edges probability proportional to $q^{k(\omega)}\prod_{e\in\omega}\rho_e$, where $k(\omega)$ is the number of clusters of $(V,\omega)$ \cite{FK,GrimmettBook}. We write $u\con v$ when two vertices are in the same cluster and $\tau_G(u,v)=\phi_G(u\con v)$. Throughout, $1\le q\le 2$ unless said otherwise, and $r=q-1$, $t=2-q$.
+
+\leavevmode\phantomsection\label{par:W}%
+Let $W$ be a set of vertices meeting every path from $x$ to $y$, with $x,y\notin W$. Simon's inequality, in the random-cluster form, is
+\begin{equation}\label{e:simon}
+\tau_G(x,y)\le\sum_{w\in W}\tau_G(x,w)\,\tau_G(w,y).
+\end{equation}
+For percolation, $q=1$, it goes back to Hammersley \cite{Hammersley}; for the Ising model, $q=2$, it is due to Simon \cite{Simon}, and Lieb \cite{Lieb} showed that the first factor may be computed in the part of the graph on the side of $x$. Grimmett asks whether such an inequality holds for the random-cluster model with $q\in[1,2]$ \cite[Problem~3]{Grimmett}.
+
+\leavevmode\phantomsection\label{par:sides}%
+To state the stronger form, split the edges of $G$ into two sets. The side $A$ of $x$ consists of the components $C$ of $G-(W\cup\{x\})$ that have a neighbour of $x$, together with all their edges to $x$ and to $W$, and of the edges from $x$ to $W$. The side $B$ consists of all other edges. We regard $x$ and all of $W$ as vertices of $A$, and write $\tau_A$ for connection probabilities in $\phi_A$, computed with the edges of $B$ deleted.
+
+\begin{theorem}\label{t:main}
+Let $1\le q\le 2$. Suppose that every component $C$ of $G-(W\cup\{x\})$ in $A$ either has neighbours in at most two vertices of $W$, or is a star in the following sense: there is a vertex $z\in C$ such that each component $D$ of $C-z$ has all its neighbours outside $D$ in $\{z,s\}$ for one vertex $s\in\{x\}\cup W$, which may depend on $D$. Then
+\begin{equation}\label{e:lieb}
+\tau_G(x,y)\le\sum_{w\in W}\tau_A(x,w)\,\tau_G(w,y).
+\end{equation}
+\end{theorem}
+
+In words, the chance that $x$ reaches $y$ is at most the sum, over the vertices $w$ of the separating set, of the chance that $x$ reaches $w$ inside its own side times the chance that $w$ reaches $y$. Since $\tau_A\le\tau_G$, \eqref{e:lieb} implies \eqref{e:simon}. The separating set may have any size, the pieces may share its vertices in any pattern, and the side $B$ is arbitrary. For instance, $A$ may be the complete bipartite graph between $\{x\}\cup W$ and any number of further vertices.
+
+The second result concerns four marked vertices $m_1,m_2,m_3,m_4$, not necessarily distinct. Call a configuration even if every cluster contains an even number of the marks, counted with multiplicity. A graph has treewidth at most two if it is a subgraph of a $2$-tree.
+
+\begin{theorem}\label{t:even}
+Let $1\le q\le 2$ and let $G$ have treewidth at most two. Then
+\begin{equation}\label{e:even}
+\phi_G(\text{even})\le\tau_G(m_1,m_2)\tau_G(m_3,m_4)+\tau_G(m_1,m_3)\tau_G(m_2,m_4)+\tau_G(m_1,m_4)\tau_G(m_2,m_3).
+\end{equation}
+\end{theorem}
+
+In words, an even configuration is at most as likely as the sum, over the three ways of pairing the marks, of the product of the chances of connecting each pair. For $q=1$ this follows from the inequality of van den Berg and Kesten \cite{BK}, since an even configuration contains edge-disjoint paths pairing the marks. For $q=2$ it is Lebowitz's inequality for the spin four-point function \cite{Lebowitz}, on every graph.
+
+\begin{corollary}\label{c:three}
+Let $1\le q\le 2$ and $|W|=3$. Let $x,y\notin W$ and split the edges of $G$ into two sets whose subgraphs have no vertex in common outside $W$, one containing $x$ and the other $y$. If the side containing $x$ has treewidth at most two, then \eqref{e:lieb} holds with that side in place of $A$. Consequently \eqref{e:simon} holds as soon as one of the two sides has treewidth at most two.
+\end{corollary}
+
+This covers in particular series--parallel sides, with an arbitrary graph on the other side.
+
+\paragraph{Related work.}
+D'Ambrosio \cite{DAmbrosio} determines the best constant in \eqref{e:simon} for every $q>2$ and shows for all $q\ge1$ that it is at most $\max\{1,q^{|W|-1}/|W|\}$. So the coefficient one was known for every graph when $q^{|W|-1}\le|W|$, which covers $|W|\le 2$, and $|W|=3$ with $q\le\sqrt3$. For $1\le q\le2$ the same preprint proves \eqref{e:lieb} when the side of $x$ is a tree rooted at $x$ with $W$ among its leaves, possibly with edges replaced by two-terminal networks, of any depth \cite[Theorem~6]{DAmbrosio}. Trees of depth at most two are covered by Theorem~\ref{t:main}; deeper ones need not be. Neither result contains the other. The separation inequality of Wu and Yang \cite{WuYang} gives \eqref{e:simon} on every graph with a constant depending on $q$; we record this in Section~\ref{s:open}. We have not found Theorem~\ref{t:main}, Theorem~\ref{t:even} or Corollary~\ref{c:three} elsewhere, apart from the cases just described.
+
+\paragraph{Method.}
+Section~\ref{s:two} rewrites \eqref{e:lieb} as a statement about two independent configurations on $A$, and reduces it to a counting inequality for multigraphs (Section~\ref{s:contacts}) and an induction over the stars (Section~\ref{s:stars}). Theorem~\ref{t:even} is proved in Section~\ref{s:even} by gluing along two vertices, and Corollary~\ref{c:three} in Section~\ref{s:three} by adding an auxiliary vertex.
+
+\section{Two copies of one side}\label{s:two}
+The idea is to write the difference of the two sides of \eqref{e:lieb} as one sum over two independent configurations on $A$, and to show that each local pattern of the pair contributes with the right sign.
+
+\subsection{Conditioning on the other side}
+\leavevmode\phantomsection\label{par:wired}%
+Condition on the open edges of $B$. The law of the edges of $A$ is then the random-cluster measure on $A$ in which the vertices of $W$ are identified according to the partition $\pi$ of $W$ into the classes joined by $B$. We denote it $\phi_{A,\pi}$. The vertex $y$ is joined through $B$ to the vertices of one class $\beta$ of $\pi$, or to none; in the latter case $x\con y$ fails. Then $x\con y$ in $G$ exactly when $x\con\beta$ in $\phi_{A,\pi}$, and the average of $\phi_{A,\pi}(w\con\beta)$ over the edges of $B$ is $\tau_G(w,y)$. Hence \eqref{e:lieb} follows if for every $\pi$ and $\beta$
+\begin{equation}\label{e:cond}
+\phi_{A,\pi}(x\con\beta)\le\sum_{w\in W}\tau_A(x,w)\,\phi_{A,\pi}(w\con\beta).
+\end{equation}
+
+\leavevmode\phantomsection\label{par:two}%
+Take two independent configurations on $A$: the first with the law $\phi_A$, the second with the law $\phi_{A,\pi}$. Write $\con_1$ and $\con_2$ for connection in the first and second, and $k_1$, $k_2$ for their numbers of clusters. Put
+\begin{equation}\label{e:g}
+g=\#\{w\in W:\ x\con_1 w,\ w\con_2\beta\}-\one\{x\con_2\beta\}.
+\end{equation}
+Here $\one\{\cdot\}$ is the indicator of an event, and \eqref{e:cond}, with $\#$ for the number of elements, says that the sum of $g$ over all pairs of configurations, each pair weighted by $q^{k_1+k_2}$ times the edge weights of both, is nonnegative.
+
+\subsection{Replacing the pieces}
+Take a part of $A$ attached to the rest only at two vertices. Summing over its edges, according to whether they join the two vertices or not, shows that the part acts on the partition of the other vertices exactly as a single edge of a suitable weight \cite[Chapter~3]{GrimmettBook}. So a component $C$ with neighbours $x$, $w$, $w'$ only matters through the partition it induces on $\{x,w,w'\}$, and a star may be taken to be a single centre $z$ joined by at most one edge to $x$ and to each vertex of $W$. Edges from $x$ to $W$ are pieces with two terminals. From now on the vertices of $W$ are called sites.
+
+\leavevmode\phantomsection\label{par:branch}%
+For a piece with three terminals $s_1,s_2,s_3$ let $\mu_0,\mu_1,\mu_2,\mu_3,\mu_*$ be the total weights of its configurations, counted with $q$ to the number of clusters that contain no terminal, according to the partition induced on the terminals: all separate ($\mu_0$), only the pair not containing $s_i$ joined ($\mu_i$), all joined ($\mu_*$). We divide by $\mu_0>0$, so $\mu_0=1$. The weight of a configuration of $A$ is the product of the weights of the pieces times $q$ to the number of clusters of the resulting partition of $x$ and the sites.
+
+\begin{lemma}\label{l:three}
+Let $q\ge1$. Then $\mu_*\ge\mu_1\mu_2+\mu_1\mu_3+\mu_2\mu_3$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{par:quad}%
+Under the random-cluster measure on the piece let $P_0$, $P_1$, $P_2$, $P_3$, $P_*$ be the probabilities of the five partitions of the terminals. These are proportional to $\mu_0q^3$, $\mu_1q^2$, $\mu_2q^2$, $\mu_3q^2$, $\mu_*q$, so the claim is $Q\ge0$, where
+\[
+Q=P_0P_*-P_1P_2-P_1P_3-P_2P_3.
+\]
+For percolation this is a case of Gladkov's strong Fortuin--Kasteleyn--Ginibre (FKG) inequality \cite{Gladkov}. Reveal the edges one at a time and apply $Q$ to the conditional probabilities of the five partitions. When all edges are revealed the law is a point mass and $Q=0$. Suppose the next edge is open with conditional probability $p$, and let $P^1$, $P^0$ be the five probabilities given that it is open or closed, with $\Delta_j=P^1_j-P^0_j$. Since $Q$ is quadratic and $\sum_j\Delta_j=0$,
+\[
+Q(pP^1+(1-p)P^0)-pQ(P^1)-(1-p)Q(P^0)=\frac{p(1-p)}2\Bigl(\Delta_0^2+\Delta_*^2-\Delta_1^2-\Delta_2^2-\Delta_3^2\Bigr).
+\]
+The random-cluster measure with $q\ge1$ is monotone \cite{FKG,GrimmettBook}, so the two conditional configurations can be coupled so that the one with the edge open contains the other. The induced partition then only becomes coarser. Hence $\Delta_0\le0\le\Delta_*$, the positive parts of $\Delta_1,\Delta_2,\Delta_3$ add up to at most $-\Delta_0$, and their negative parts to at most $\Delta_*$. So the right side is nonnegative, and $Q\ge0$ follows by induction backwards from the last edge.
+\end{proof}
+
+\subsection{The two colours}
+\leavevmode\phantomsection\label{par:choices}%
+Call the first configuration colour $1$ and the second colour $2$. Expand the product over pieces of the pairs (partition in colour $1$, partition in colour $2$). We claim that for each piece this sum, with weights $\mu\mu'$ for the two partitions, is a nonnegative combination of elementary terms of the following kind: some joins of terminals are made in both colours, and some \emph{choices} are made, a choice being a set of terminals joined in exactly one of the two colours, both options with the same weight.
+
+For two terminals the pairs are: nothing, the join in both colours with weight $\mu_1^2$ (writing $\mu_1$ for the weight of the joined state), and one choice of that join with weight $\mu_1$. For three terminals, pairs of equal partitions are common joins. A pair of the empty partition and a single join is one choice with weight $\mu_i$. A pair of a single join and the full partition is that join in both colours together with one further choice that completes it, with weight $\mu_i\mu_*$. Two independent choices of the single joins $i$ and $j$, with weight $\mu_i\mu_j$, produce the two ordered pairs of these distinct joins and also the pairs (full, empty) and (empty, full). Using the three such terms covers all pairs of distinct single joins, and gives the pairs (full, empty) and (empty, full) the weight $\mu_1\mu_2+\mu_1\mu_3+\mu_2\mu_3$. The true weight is $\mu_*$, and the difference, nonnegative by Lemma~\ref{l:three}, is one choice of the join of all three terminals. This accounts for all $25$ ordered pairs.
+
+For a star the edges from $z$ are independent weights, so each edge is absent, present in both colours, or a choice with weight equal to the edge weight. Therefore \eqref{e:cond} follows if every elementary term has $\sum g\,q^{k_1+k_2}\ge0$, the sum being over the colours of all its choices.
+
+\leavevmode\phantomsection\label{par:reduce}%
+If a common join connects $x$ to a site, then $g\ge0$ in every colouring: the site is connected to $x$ in both colours, so it is counted when $x\con_2\beta$. So assume there is no such join. A star whose centre is joined to $x$ by a common edge gives common joins or single choices between $x$ and sites. A star with no edge to $x$ only joins sites; we fix the colours of its choices. A star whose edge to $x$ is a choice and whose centre is joined to a site $w$ by a common edge turns into a choice between $x$ and $w$ and joins between sites. What remains are
+\begin{itemize}
+\item \leavevmode\phantomsection\label{par:contacts}\emph{contacts}: choices joining $x$ to a set $S_j$ of one or two sites, where $j$ runs over the contacts, in a colour $\chi_j\in\{1,2\}$;
+\item \leavevmode\phantomsection\label{par:freestar}\emph{free stars}: a centre $z$ with a choice of its edge to $x$, the \emph{root}, and one choice of its edge to each site in a set of distinct sites, the \emph{leaves};
+\item \leavevmode\phantomsection\label{par:bg}a fixed \emph{background}: two partitions $\Pi_1$, $\Pi_2$ of the sites, the joins between sites in the two colours, where $\Pi_2$ is coarser than $\pi$.
+\end{itemize}
+All other choices between sites have been fixed, and it suffices that the sum over the colours of the contacts and of the free stars is nonnegative for every background.
+
+\section{No stars: a count on multigraphs}\label{s:contacts}
+This section treats systems without free stars, by comparing the two sides on a multigraph whose edges are the contacts.
+\begin{lemma}\label{l:contacts}
+For $1\le q\le 2$, every background and every finite family of contacts, $\sum g\,q^{k_1+k_2}\ge0$, the sum being over the colours of the contacts.
+\end{lemma}
+
+\leavevmode\phantomsection\label{par:graph}%
+Take as vertices the classes of $\Pi_2$. A contact with two sites is an edge between their classes, a loop if the two classes agree; a contact with one site is a mark at its class. Let $o$ be the class containing $\beta$. If no contact touches $o$, then $x\con_2\beta$ fails and $g\ge0$. Otherwise let $K$ be the connected component of $o$, together with its loops and marks. Fix the colours of the contacts outside $K$. For a set $U$ of contacts of $K$, let $U$ be the contacts of colour $1$, the others having colour $2$.
+
+\leavevmode\phantomsection\label{par:count}%
+Call a vertex of $K$ full if all its contacts are in $U$, and mixed if it has contacts both in $U$ and outside $U$. Let $d_v$ be the number of distinct sites of the vertex $v$ used by contacts in $U$, let $d=\sum_vd_v$, and let $f$ be the number of full vertices. A vertex of $K$ is joined to $x$ in colour $2$ exactly when it is not full, so $k_2(U)=k_2(\emptyset)+f$. In colour $1$ each contact in $U$ adds its sites to the cluster of $x$, so $k_1(U)\ge k_1(\emptyset)-d$. Since a full vertex has a contact in $U$, $d\ge f$, and therefore
+\[
+q^{k_1(U)+k_2(U)}\ge q^{f-d}\,q^{k_1(\emptyset)+k_2(\emptyset)}\ge 2^{f-d}\,q^{k_1(\emptyset)+k_2(\emptyset)}.
+\]
+\leavevmode\phantomsection\label{par:gamma}%
+Next, $g\ge-1$ when $U=\emptyset$. When $U\ne\emptyset$, $g\ge\gamma(U)\ge0$, where $\gamma(U)=d_o$ if $o$ is full (then $x\con_2\beta$ fails, and the sites of $o$ used by $U$ are counted in \eqref{e:g}), and $\gamma(U)=-1+\sum_{v\ \mathrm{mixed}}d_v$ if $o$ is not full (then $x\con_2\beta$, and the sites of mixed vertices used by $U$ are counted; a mixed vertex exists since $K$ is connected). Hence Lemma~\ref{l:contacts} follows from
+\begin{equation}\label{e:phi}
+\Phi(K)=\sum_{\emptyset\ne U}2^{f-d}\,\gamma(U)\ge1.
+\end{equation}
+
+\begin{proof}[Proof of \eqref{e:phi}]
+We first simplify $K$.
+
+(i) Let $v\ne o$ have exactly one contact, an edge to another vertex. Replace it by a mark at its other end, at the same site, and delete $v$. Each term of $\Phi$ is unchanged: if the contact is in $U$, then $f$ and $d$ both drop by one; otherwise neither changes, and $v$ is never a mixed vertex.
+
+(ii) Delete a mark $j$ at a vertex $v$ that has another contact. This does not increase $\Phi$. Take $U'\ne\emptyset$ not containing $j$ and compare its term with the sum of the two terms of $U'$ and $U'\cup\{j\}$. If $v$ is not full for $U'$, the term of $U'$ is unchanged. If $v$ is full for $U'$ and the site of $j$ is already used, the term of $U'\cup\{j\}$ equals the old one. If $v$ is full and the site is new, both new terms have half the old weight; when $v=o$ their scores are $d_o+1$ and at least $d_o-1$, against the old score $d_o$; when $v\ne o$ neither score is smaller than the old one. In every case the sum is at least the old term, and the remaining term $U=\{j\}$ is nonnegative.
+
+Apply (i) and (ii) as long as possible. If some vertex is left with a single mark and nothing else, then by connectivity $K$ is that mark at $o$, and $\Phi=1$. Otherwise every contact is an edge or a loop, and every vertex other than $o$ lies on at least two contacts. Call the number of contacts at a vertex its degree, a loop counted once.
+
+If $K$ has one contact, it is a loop at $o$ and $\Phi=2^{-1}\cdot 2=1$. Let $K$ have at least two contacts. If $U$ consists of one contact whose ends both have degree at least two, its ends are mixed and its term is $1/4$. So four such contacts give $\Phi\ge1$.
+
+Suppose $o$ has degree one; its contact is an edge to a vertex $w$, and taking it alone gives $1/2$. If there are two further contacts, they miss $o$ and give $1/4$ each. If there is only one further contact, it is a loop at $w$. The loop alone gives $1/4$, and both contacts together give $2^{1-d_w}\ge1/4$ since $d_w\le3$. In both cases $\Phi\ge1$.
+
+Suppose all degrees are at least two. With two contacts they are two loops at $o$ or two parallel edges; the single contacts give $1/2$, and both together give $d_o2^{1-d_o}$ with $2\le d_o\le4$ for loops, or $d_o2^{2-d_o-d_u}$ with $d_o,d_u\in\{1,2\}$ for edges from $o$ to $u$. Both are at least $1/2$. With three contacts the singles give $3/4$, and it remains to find $1/4$. The connected multigraphs with three edges and all degrees at least two are:
+\begin{itemize}
+\item three loops at $o$, or three parallel edges: for each pair in $U$ all vertices are mixed, the term is $(d-1)2^{-d}$ with $d\le4$, at least $3/16$, and there are three pairs;
+\item a triangle: the two edges at $o$ give $d_o2^{-1-d_o}=1/4$;
+\item two parallel edges from $o$ to $u$ and a loop: for a loop at $u$, the two edges give $d_o2^{1-d_o-d_u}\ge1/4$; for a loop at $o$, each of the two pairs made of the loop and one edge gives at least $3/16$;
+\item an edge from $o$ to $u$ with a loop at each end: the edge and the loop at $o$ give $d_o2^{-d_o}\ge3/8$.
+\end{itemize}
+This proves \eqref{e:phi}.
+\end{proof}
+
+\section{Induction on the stars}\label{s:stars}
+The free stars are now removed one at a time.
+\begin{lemma}\label{l:stars}
+For $1\le q\le2$, every background, every family of contacts and of free stars, $\sum g\,q^{k_1+k_2}\ge0$, the sum being over all colourings.
+\end{lemma}
+
+The proof is by induction on the number of free stars, the case of none being Lemma~\ref{l:contacts}; the centres are counted in $k_1$ and $k_2$.
+
+\leavevmode\phantomsection\label{par:star}%
+Let $I$ be the class of $\Pi_2$ containing $\beta$. If some free star has a leaf in $I$, choose such a star, with centre $z$, and one such leaf $s_0$, the \emph{marked leaf}; otherwise choose any free star and no marked leaf. Fix the colours of all other contacts and stars. Before the edges at $z$ are added, let $R_0$, $X_0$, $Y_0$ be the sets of sites in the colour $1$ cluster of $x$, the colour $2$ cluster of $x$, and the colour $2$ cluster of $\beta$. After the leaf edges are added, but not the root, let $R$, $X$, $Y$ be the corresponding sets, $\Lambda_1$, $\Lambda_2$ the sets of sites in the clusters of $z$ in the two colours, and $w_z=q^{k_1+k_2}$. Set $N=|R\cap Y|$, $b=\one\{x\con_2\beta\}$, $\varepsilon_1=\one\{z\con_1x\}$, $\varepsilon_2=\one\{z\con_2x\}$, $\eta=\one\{z\con_2\beta\}$, all without the root. Without the root, $g$ equals $g_0=N-b$.
+
+\leavevmode\phantomsection\label{par:root}%
+With the root in colour $1$ one finds $g=g_0+(1-\varepsilon_1)|\Lambda_1\cap Y|$ and the weight $w_zq^{\varepsilon_1-1}$. With the root in colour $2$ one finds $g=g_0+(1-\varepsilon_2)\delta$ and the weight $w_zq^{\varepsilon_2-1}$, where $\delta=|R\cap\Lambda_2|$ if $b=1$ and $\delta=\eta(|R\cap X|-1)$ if $b=0$. Let $\zeta=1$ if there is a marked leaf and it has colour $1$, and $\zeta=0$ otherwise, and let $\lambda=1$ if $\zeta=1$ and $\lambda=2/q$ if $\zeta=0$. Adding the two root colours and subtracting $\lambda w_zg_0$ gives $w_z\Delta/q$, where
+\begin{equation}\label{e:Delta}
+\Delta=\bigl(r(\varepsilon_1+\varepsilon_2)+t\zeta\bigr)(N-b)+(1-\varepsilon_1)|\Lambda_1\cap Y|+(1-\varepsilon_2)\,\delta.
+\end{equation}
+It suffices to show $\sum w_z\Delta\ge0$, the sum over the colourings of the leaves of $z$. Indeed, $\lambda>0$ depends only on the colour of the marked leaf, and for each colouring of the leaves the system without the root is one with one free star fewer, its leaves adding to the background, so by induction the sum of $w_zg_0$ over the other colours is nonnegative.
+
+\leavevmode\phantomsection\label{par:witness}%
+We use two inequalities, valid on every family of leaf colourings closed under the recolourings named:
+\begin{equation}\label{e:witness}
+\sum w_z\,\eta\le\sum w_z\,|\Lambda_1\cap Y|,\qquad\sum w_z\,\varepsilon_1\le\sum w_z\,|R\cap\Lambda_2|.
+\end{equation}
+For the first, $\eta=1$ exactly when some leaf of colour $2$ ends in $Y_0$. Recolour such a leaf to $1$; its site then lies in $\Lambda_1\cap Y$, and the pair (new colouring, leaf) determines the old one. If there is only one such leaf, the recolouring removes a bridge in colour $2$, so $k_2$ rises by one while $k_1$ drops by at most one, and the weight does not decrease. If there are $n\ge2$ such leaves, each recolouring keeps at least $w_z/q$, and $n/q\ge1$. The second inequality is the same with the colours exchanged, for leaves of colour $1$ ending in $R_0$; here the family must be closed under that recolouring.
+
+\begin{proof}[Proof of $\sum w_z\Delta\ge0$]
+We distinguish whether $x$ and $\beta$ are already joined in colour $2$, which means $X_0=Y_0$, and, if they are not, whether $z$ reaches $x$ in colour $2$.
+
+\emph{Case 1: $X_0=Y_0$.} Then $b=1$ and $\varepsilon_2=\eta$. Note that $\varepsilon_1=1$ gives $|\Lambda_1\cap Y|=N$, and $\eta=1$ gives $|R\cap\Lambda_2|=N$. Using $r+t=1$, \eqref{e:Delta} becomes
+\[
+\Delta=r\bigl(|\Lambda_1\cap Y|-\eta+|R\cap\Lambda_2|-\varepsilon_1\bigr)+t\bigl(\zeta(N-1)+(1-\varepsilon_1)|\Lambda_1\cap Y|+(1-\eta)|R\cap\Lambda_2|\bigr).
+\]
+The bracket with $t$ is nonnegative: if $\zeta=1$ and $N=0$, then $s_0$ has colour $1$ and $s_0\in I\subseteq Y$, so $s_0\in\Lambda_1\cap Y$ and $\varepsilon_1=0$. The other bracket has nonnegative average by \eqref{e:witness}.
+
+\emph{Case 2: $X_0\ne Y_0$ and $\varepsilon_2=1$.} Here some leaf of colour $2$ ends in $X_0$, and $\eta=b$. If $b=0$, then $\Delta\ge r|\Lambda_1\cap Y|$, using $\Lambda_1=R$ when $\varepsilon_1=1$. If $b=1$, then $|R\cap\Lambda_2|=N$, and
+\[
+\Delta-r\bigl(|\Lambda_1\cap Y|-1+|R\cap\Lambda_2|-\varepsilon_1\bigr)=t\zeta(N-1)+t(1-\varepsilon_1)|\Lambda_1\cap Y|\ge0
+\]
+as before. So $\Delta\ge r(|\Lambda_1\cap Y|-\eta)+r\eta(|R\cap\Lambda_2|-\varepsilon_1)$. Sum the first term over the colourings with $\varepsilon_2=1$ and the second over those with $\varepsilon_2=\eta=1$; both families are closed under the required recolourings, since the leaf ending in $X_0$ is never recoloured. Then \eqref{e:witness} applies.
+
+\emph{Case 3: $X_0\ne Y_0$ and $\varepsilon_2=0$.} No leaf of colour $2$ ends in $X_0$, so $b=0$. Fix the colours of the leaves that do not end in $Y_0$, and let $m$ be the number of leaves ending in $Y_0$. If $m=0$, then $\eta=0$ and $\Delta\ge0$. Let $m\ge1$. Then there is a marked leaf among these $m$: if no free star had a leaf in $I$, then nothing outside $\Pi_2$ could enlarge the colour $2$ cluster of $\beta$ without joining it to $x$, so $Y_0$ would be $I$ and $m$ would be zero.
+
+\leavevmode\phantomsection\label{par:S}%
+Let $S$ be the set of these leaves of colour $1$. Then $\eta=\one\{|S|<m\}$, and \eqref{e:Delta} gives $\Delta\ge\Psi(S)$, where
+\[
+\Psi(S)=(r+t\,\one\{s_0\in S\})\,|S|-\one\{|S|<m\}
+\]
+is increasing in $S$. Up to a constant factor, $w_z=q^{-n(S)+\one\{|S|=m\}}$, where $n(S)$ is the number of colour $1$ clusters, other than that of $z$ without these edges, that contain a site of $S$: in colour $2$, $z$ joins $Y_0$ as soon as one of the $m$ leaves has colour $2$. Note that $|S|-n(S)$ is increasing. We show $\sum_Sw_z\Psi(S)\ge0$.
+
+\leavevmode\phantomsection\label{par:Mm}%
+For $m=1$ the values of $\Psi$ are $-1$ and $1$, and the weight of $S=\{s_0\}$ is at least that of $S=\emptyset$. For $m=2$, compare with the law proportional to $q^{-|S|+\one\{|S|=2\}}$, with weights $1,1/q,1/q,1/q$. It satisfies the FKG lattice condition, and the law proportional to $w_z$ has the increasing density $q^{|S|-n(S)}$ with respect to it. The values of $\Psi$ are $-1$ at $\emptyset$, $0$ at $\{s_0\}$, $r-1$ at the other leaf and $2$ at both, so its mean under the comparison law is proportional to $-1+(r-1)/q+2/q=0$, and the FKG inequality \cite{FKG} gives the claim. For $m\ge3$ put each leaf in $S$ independently with probability $p=1/(1+q)$. The law proportional to $w_z$ has the increasing density $q^{|S|-n(S)+\one\{|S|=m\}}$ with respect to this product law, so by Harris's inequality \cite{Harris} the mean of $\Psi$ under it is at least the mean under the product law, which is
+\[
+M_m=p+(m-1)(q^2-q+1)p^2-1+p^m.
+\]
+Now $M_{m+1}-M_m=(q^2-q+1)p^2-(1-p)p^m>0$ for $m\ge3$, and $(1+q)^3M_3=1-(q-1)(2-q)(q+1)>0$. Hence $\sum w_z\Delta\ge0$ in all three cases.
+\end{proof}
+
+This proves Lemma~\ref{l:stars}. With the reductions of Section~\ref{s:two} it gives \eqref{e:cond}, hence Theorem~\ref{t:main}.
+
+\section{Four marks on graphs of treewidth two}\label{s:even}
+We prove Theorem~\ref{t:even} by induction, splitting the graph along two vertices.
+\subsection{Gluing along two vertices}
+\leavevmode\phantomsection\label{par:glue}%
+Let $G_1$ and $G_2$ share no edge and exactly two vertices $u$, $v$, and let $a,b$ be vertices of $G_1$ and $a',b'$ vertices of $G_2$, with $a,b,a',b'$ distinct.
+
+\begin{lemma}\label{l:glue}
+Suppose \eqref{e:even} holds in $G_1$ for the marks $a,b,u,v$ and in $G_2$ for the marks $a',b',u,v$. Then it holds in $G_1\cup G_2$ for the marks $a,b,a',b'$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{par:probs}%
+All probabilities below are under $\phi_{G_1}$; the same quantities for $G_2$ carry a prime. Let $\theta=\phi(a\con b)$, $\ell=\phi(u\con v)<1$, $J=\phi(a\con b,\,u\con v)$, $H=J-\theta\ell\ge0$, let $\Xi$ be the probability that the configuration is even for $a,b,u,v$ minus $J$, and for $i\in\{a,b\}$ let $p_{iu}=\phi(i\con u)$, $p_{iv}=\phi(i\con v)$, $p_{iuv}=\phi(i\con u\con v)$. Finally let
+\[
+L=p_{au}p_{bv}+p_{av}p_{bu},\qquad M=\frac{(p_{au}-p_{auv})(p_{bv}-p_{buv})+(p_{av}-p_{auv})(p_{bu}-p_{buv})}{1-\ell}.
+\]
+In $G_1\cup G_2$ the number of clusters is $k(\omega_1)+k(\omega_2)-2$, plus one if $u\con v$ on both sides. So the normalising factor is $Z=1+r\ell\ell'$. For $i\in\{a,b\}$ and $j\in\{a',b'\}$, going through the two shared vertices and weighting the case where both sides join them,
+\[
+Z\,\tau(i,j)=K_{ij},\qquad K_{ij}=p_{iu}p'_{ju}+p_{iv}p'_{jv}-t\,p_{iuv}p'_{juv}.
+\]
+The same bookkeeping gives $Z\,\tau(a,b)=\theta Z+\ell'(rH+\Xi)$, likewise for $\tau(a',b')$, and
+\[
+Z\,\phi_{G_1\cup G_2}(\text{even})=\theta\theta'+rJJ'+J\,\Xi'+J'\,\Xi+\Xi\,\Xi'.
+\]
+Multiplying \eqref{e:even} by $Z^2$, all terms in $\theta$, $\theta'$ cancel, and it becomes
+\begin{equation}\label{e:target}
+K_{aa'}K_{bb'}+K_{ab'}K_{ba'}\ge rHH'+H\,\Xi'+\Xi H'+(1-t\ell\ell')\,\Xi\,\Xi'.
+\end{equation}
+By \eqref{e:even} in $G_1$, $H+\Xi\le L$. Given $u\not\con v$, increasing events of the cluster of $u$ and of the cluster of $v$ are negatively correlated \cite[Theorem~2.1]{BHK}; applied to $\{a\con u\}$ and $\{b\con v\}$, and to $\{a\con v\}$ and $\{b\con u\}$, this gives $\Xi\le M$.
+
+\leavevmode\phantomsection\label{par:basis}%
+Put $\alpha=(p_{iu}-p_{iuv})/(1-\ell)$, $\alpha_2=(p_{iv}-p_{iuv})/(1-\ell)$ and $\alpha_3=(p_{iuv}-\ell(p_{iu}+p_{iv}-p_{iuv}))/(1-\ell)$. All three are nonnegative, the last by the FKG inequality, and
+\[
+(p_{iu},p_{iv},p_{iuv})=\alpha\,\mathbf{e}_1+\alpha_2\,\mathbf{e}_2+\alpha_3\,\mathbf{e}_3,\quad\mathbf{e}_1=(1,\ell,\ell),\ \mathbf{e}_2=(\ell,1,\ell),\ \mathbf{e}_3=(1,1,1).
+\]
+The quantity $M$ is bilinear in the vectors of $a$ and of $b$; on the basis it equals $1-\ell$ for $(\mathbf{e}_1,\mathbf{e}_2)$ and $(\mathbf{e}_2,\mathbf{e}_1)$ and vanishes otherwise. Comparing on the basis gives $L-M\ge\ell M$. The right side of \eqref{e:target} increases with $H$ and $H'$, so we may take $H=L-\Xi$ and $H'=L'-\Xi'$. It then equals $LL'-t(HH'+\ell\ell'\,\Xi\,\Xi')$, which increases with $\Xi$ because $H'\ge\ell'M'\ge\ell\ell'\,\Xi'$, and similarly with $\Xi'$. So it suffices to treat $\Xi=M$, $\Xi'=M'$.
+
+\leavevmode\phantomsection\label{par:theta}%
+Now let $\Theta(t)$ be the difference of the two sides of \eqref{e:target} with $r=1-t$. It is a quadratic polynomial in $t$, with $t^2$ coefficient $2p_{auv}p_{buv}p'_{a'uv}p'_{b'uv}$, and
+\[
+\Theta(0)=2p_{au}p_{bu}p'_{a'u}p'_{b'u}+2p_{av}p_{bv}p'_{a'v}p'_{b'v}\ge2p_{auv}p_{buv}p'_{a'uv}p'_{b'uv}.
+\]
+\leavevmode\phantomsection\label{par:kappa}%
+Hence $\Theta(t)\ge t\,\Theta(1)$ for $0\le t\le1$, and it remains to show $\Theta(1)\ge0$. Now $\Theta(1)$ is linear in each of the four vectors, so we may take each in $\{\mathbf{e}_1,\mathbf{e}_2,\mathbf{e}_3\}$. Call a side opposite if its two vectors are $\mathbf{e}_1$ and $\mathbf{e}_2$ in either order. If neither side is opposite, then $M=M'=0$, the right side of \eqref{e:target} vanishes and the left is nonnegative. If only the first is, the right side is $(1-\ell)L'$, while the left side is at least $L'$, since for $a$ with vector $\mathbf{e}_1$ one has $K_{aj}=p'_{ju}+\ell(p'_{jv}-p'_{juv})\ge p'_{ju}$, and similarly for $\mathbf{e}_2$. If both are opposite, the two values of $K$ are $1$ for equal types and $\kappa=\ell+\ell'-\ell\ell'$ for unequal types, so the left side is $1+\kappa^2$, and the right side is $H\,\Xi'+\Xi H'+(1-\ell\ell')\,\Xi\,\Xi'$ with $\Xi=1-\ell$, $H=\ell(1+\ell)$ and the same formulas with primes. Expanding the difference gives
+\[
+\Theta(1)=2\ell\ell'\bigl(1+(1-\ell)(1-\ell')\bigr)\ge0.\qedhere
+\]
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t:even}}
+If two marks coincide, \eqref{e:even} is immediate: it reads $\tau(m,m')\le$ a sum containing $\tau(m,m')$. So let the marks be distinct, and argue by induction on the number of vertices. Adding edges of weight zero, $G$ is a $2$-tree, which has a tree decomposition into triangles in which adjacent triangles share an edge.
+
+If some leaf triangle has an unmarked private vertex, the two edges at it can be replaced by one edge parallel to the third side without changing the law of the partition of the other vertices, and induction applies. So let every leaf triangle have a marked private vertex. Cutting the tree at one of its edges splits $G$ into two parts sharing a pair of vertices, each part containing a marked vertex outside the pair. If for some edge of the tree neither part contains three such marks, put the edges between the two vertices of the pair on one side, distribute the marks on the pair so that each side receives two of the four, and apply induction to each side and Lemma~\ref{l:glue}. Here the inductive statement for one side, with its two marks and the pair as four marks, is automatic if two of them coincide.
+
+Otherwise, for every edge of the tree one part has three marks outside the pair and the other one, and the pair is unmarked. Orient each edge of the tree towards the part with three, and take a triangle $\Delta_0$ with all edges oriented towards it. Every branch at $\Delta_0$ has exactly one mark outside its pair, and all these pairs are unmarked, so at most one vertex of $\Delta_0$ is marked. If one is, there are three branches, all attached along the opposite edge. If none is, there are four branches along three edges, so two of them are attached along the same edge. In both cases take those two branches as one side. It has two marks outside the pair, the rest of the graph has two, both sides are smaller than $G$ and have treewidth at most two, and induction with Lemma~\ref{l:glue} finishes the proof.
+
+\section{Three separating vertices}\label{s:three}
+\leavevmode\phantomsection\label{par:ghost}%
+Let $F$ be a finite graph with four marked vertices $x,s_1,s_2,s_3$ satisfying \eqref{e:even} for these marks, and add a vertex $y$ joined to $s_i$ by an edge of weight $\rho_i$. Put $p_i=\rho_i/(\rho_i+q)$.
+
+\begin{lemma}\label{l:ghost}
+For $1\le q\le2$, the connection probability from $x$ to $y$ in the enlarged graph is at most $\sum_ip_i\,\tau_F(x,s_i)$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{par:S3}%
+Let $S\subseteq\{s_1,s_2,s_3\}$ be the set of ends of the open new edges. The weight of a configuration is, up to a constant, the product of the random-cluster weight on $F$, of independent probabilities $p_i$ for $s_i\in S$, and of $q^{|S|-m(S)}$, where $m(S)$ is the number of clusters of $F$ meeting $S$. Write $a_i=\tau_F(x,s_i)$, $b_i=\tau_F(s_j,s_k)$ for $\{i,j,k\}=\{1,2,3\}$, $a_{ij}=\phi_F(x\con s_i\con s_j)$, $d_3=\phi_F(s_1\con s_2\con s_3)$, $d_4=\phi_F(x\con s_1\con s_2\con s_3)$, $c_i$ for the probability that $x\con s_i$ and $s_j\con s_k$ in two different clusters, $P=p_1p_2p_3$ and $\Sigma=\sum_ip_ia_i$. The connection probability is $\mathcal{N}/\mathcal{D}$ with
+\[
+\mathcal{D}=1+r\sum_ip_jp_kb_i-rtPd_3,\quad
+\mathcal{N}=\Sigma-t\sum_{i<j}p_ip_ja_{ij}+P\Bigl(r\sum_ic_i+(r+t^2)d_4\Bigr),
+\]
+both formulas come from fixing the partition of $x,s_1,s_2,s_3$ given by $F$ and averaging over $S$ the weight just described, with the indicator of $x\con y$ in the case of $\mathcal{N}$. Hence
+\[
+\mathcal{D}\Sigma-\mathcal{N}=r\Sigma\sum_ip_jp_kb_i+t\sum_{i<j}p_ip_ja_{ij}-P\Bigl(r\sum_ic_i+(r+t^2)d_4\Bigr)-rtPd_3\Sigma.
+\]
+Keeping in the first term only the products $p_ia_i\,p_jp_kb_i$ and using \eqref{e:even}, that is $\sum_ic_i+d_4\le\sum_ia_ib_i$, the first term is at least $rP(\sum_ic_i+d_4)$. Also $a_{ij}\ge d_4$, $p_ip_j\ge P$, and $d_3a_i\le d_4$ by the FKG inequality. Therefore $\mathcal{D}\Sigma-\mathcal{N}\ge tPd_4(3-t-3r)=2t^2Pd_4\ge0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:three}]
+\leavevmode\phantomsection\label{par:Aprime}%
+Let $A'$ be the side containing $x$, with $W=\{s_1,s_2,s_3\}$. By Theorem~\ref{t:even} the lemma applies to $F=A'$. Condition on the edges of the other side and let $\pi$ and $\beta$ be as in Section~\ref{s:two}; we need \eqref{e:cond} with $A'$. If $\beta$ is empty there is nothing to prove. Let $a_i$, $b_i$, $c_i$, $d_3$, $d_4$ be computed in $A'$. Exploring the cluster of $x$ first and then comparing the rest with the whole of $A'$ shows $c_i\le a_ib_i$.
+
+\leavevmode\phantomsection\label{par:Di}%
+If $\pi$ separates the three sites, \eqref{e:cond} is trivial. If $\pi$ joins all three, let the three weights in Lemma~\ref{l:ghost} tend to infinity: the new vertex then identifies $s_1,s_2,s_3$, each $p_i$ tends to $1$, and we get \eqref{e:cond}. Finally let $\pi=\{\{s_j,s_k\},\{s_i\}\}$. Then $\phi_{A',\pi}$ is $\phi_{A'}$ weighted by $q^{\one\{s_j\con s_k\}}$, with normalisation $D_i=1+rb_i$. If $\beta=\{s_j,s_k\}$, then $\phi_{A',\pi}(x\con\beta)=(a_j+a_k-ta_{jk})/D_i\le a_j+a_k$, which is at most the right side of \eqref{e:cond}. If $\beta=\{s_i\}$, then
+\[
+D_i\,\phi_{A',\pi}(x\con s_i)=a_i+r(c_i+d_4)+c_j+c_k,\qquad D_i\,\phi_{A',\pi}(s_j\con s_i)=b_j+b_k-td_3,
+\]
+and the same for $s_k$ in place of $s_j$. So $D_i$ times the right side of \eqref{e:cond} minus the left is
+\[
+r\Bigl(\sum_la_lb_l-\sum_lc_l-d_4\Bigr)+t(a_jb_j+a_kb_k-c_j-c_k)+a_j(b_k-td_3)+a_k(b_j-td_3)\ge0,
+\]
+by \eqref{e:even}, by $c_j\le a_jb_j$ and by $b_j,b_k\ge d_3$. The statement about \eqref{e:simon} follows by exchanging $x$ and $y$ if the side of treewidth at most two is that of $y$.
+\end{proof}
+
+\section{Remarks and open problems}\label{s:open}
+The separation inequality of Wu and Yang gives Simon's inequality with a constant.
+
+\begin{proposition}\label{p:constant}
+For $1<q<2$, every finite graph and every $W$ separating $x$ from $y$,
+\[
+\tau_G(x,y)\le\Bigl(\frac{500}{2-q}\Bigr)^2\sum_{w\in W}\tau_G(x,w)\,\tau_G(w,y).
+\]
+\end{proposition}
+
+\begin{proof}
+\leavevmode\phantomsection\label{par:wy}%
+Let $C_x$ be the component of $x$ in $G-W$. Explore the cluster $T$ of $y$ without using edges at $C_x$. Given $T$, the unexplored edges form a graph $G'$ whose law is the random-cluster measure with $T$ wired, and $x\con y$ means $x\con T$ there. By \cite[Lemma~2.1]{WuYang}, $\phi_{G'}(x\not\con T)\le\phi^{T}_{G'}(x\not\con T)^{c}$ with $c=((2-q)/500)^2$, where $\phi^T_{G'}$ is the wired law. Since $1-s^c\ge c(1-s)$ for $0\le s\le 1$, this gives $\phi^T_{G'}(x\con T)\le c^{-1}\phi_{G'}(x\con T)$. In $G'$ a path from $x$ first meets $T$ at a vertex of $W$, so $\phi_{G'}(x\con T)\le\sum_{w\in W\cap T}\tau_G(x,w)$. Averaging over $T$, and using that $w\in T$ implies $w\con y$, gives the claim.
+\end{proof}
+
+We end with questions that the arguments leave open.
+\begin{enumerate}
+\item Is \eqref{e:simon}, or \eqref{e:lieb}, true for every finite graph and every $q\in(1,2)$? Our proof of Theorem~\ref{t:main} stops at pieces that meet three or more separating vertices and are not stars. It uses that the pieces are networks of edges: with a single hyperedge of weight $1/100$ joining $x$ to three sites, $q=2$ and all of $W$ wired, the left side of \eqref{e:cond} is $1/201$ and the right side $3/801$, so the inequality fails for hyperedges.
+\item Does \eqref{e:even} hold on every finite graph for $1<q<2$? The induction of Section~\ref{s:even} uses a two-vertex cut, so it does not reach three-connected graphs such as the complete graph on four vertices. A positive answer would give Corollary~\ref{c:three} for every side.
+\item Can the constant of Proposition~\ref{p:constant} be improved? It grows without bound as $q\to2$, because the exponent in \cite[Lemma~2.1]{WuYang} tends to zero, although Simon's inequality holds with constant one at $q=2$. Is there a short argument with a constant that tends to one?
+\item Each piece in Theorem~\ref{t:main} that meets three or more separating vertices has a single centre. Does \eqref{e:lieb} hold for pieces with two adjacent centres? The induction of Section~\ref{s:stars} removes one centre at a time and uses that its edges go to $x$ or to sites.
+\item Corollary~\ref{c:three} rests on Lemma~\ref{l:ghost}, where three separating vertices give four marks. With four separating vertices there are five marked vertices; which inequality should replace \eqref{e:even}?
+\end{enumerate}
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo}, a research memory that Claude and Codex agents have built, and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Code and data availability}
+\begin{sloppypar}
+The source and PDF of this paper are at \url{https://github.com/yspennstate/simon-inequality-random-cluster}. Math Brain is described at \url{https://github.com/yspennstate/math-brain-public}. The proofs do not rely on computer calculation.
+\end{sloppypar}
+
+\section*{Funding}
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI proving mathematical problems. The author chose the research direction, asked for the work and directed it. OpenAI Codex agents proposed the statements, proved them, wrote out the proofs and made a first search of the literature. A Claude Sonnet 5.6 (Anthropic) agent checked the proofs and searched the literature further. A second Claude Sonnet 5.6 agent checked them again, rearranged them and wrote the paper with its open problems. A third Claude Sonnet 5.6 agent, separate from the writer, checked the final text.
+
+The question studied here is Grimmett's \cite{Grimmett}; the inequalities generalised are those of Hammersley \cite{Hammersley}, Simon \cite{Simon} and Lieb \cite{Lieb}. The proofs use results of Gladkov \cite{Gladkov}, of van den Berg, H\"aggstr\"om and Kahn \cite{BHK}, and, for the proposition of the last section, of Wu and Yang \cite{WuYang}; the known cases are compared with those of D'Ambrosio \cite{DAmbrosio}. No computer calculation is used in the proofs. The author takes full responsibility for the content of the paper.
+
+\begin{thebibliography}{99}
+\bibitem{BHK} \raggedright J.~van den Berg, O.~H\"aggstr\"om and J.~Kahn, \emph{Some conditional correlation inequalities for percolation and related processes}, Random Structures Algorithms \textbf{29} (2006), 417--435. \url{https://doi.org/10.1002/rsa.20102}, \url{https://arxiv.org/abs/math/0408176}
+\bibitem{BK} \raggedright J.~van den Berg and H.~Kesten, \emph{Inequalities with applications to percolation and reliability}, J. Appl. Probab. \textbf{22} (1985), 556--569. \url{https://doi.org/10.2307/3213860}
+\bibitem{DAmbrosio} \raggedright I.~D'Ambrosio, \emph{The sharp separator constant in Simon's inequality for the Potts and random-cluster models is $q^{k-1}/k$ for every real $q>2$}, preprint hexagon:2612.05140v1, December 2026. \url{https://hexagonmath.org/pdf/2612.05140}
+\bibitem{FK} \raggedright C.~M.~Fortuin and P.~W.~Kasteleyn, \emph{On the random-cluster model. I}, Physica \textbf{57} (1972), 536--564. \url{https://doi.org/10.1016/0031-8914(72)90045-6}
+\bibitem{FKG} \raggedright C.~M.~Fortuin, P.~W.~Kasteleyn and J.~Ginibre, \emph{Correlation inequalities on some partially ordered sets}, Comm. Math. Phys. \textbf{22} (1971), 89--103. \url{https://doi.org/10.1007/BF01651330}
+\bibitem{Gladkov} \raggedright N.~Gladkov, \emph{A strong FKG inequality for multiple events}, Bull. Lond. Math. Soc. \textbf{56} (2024), 2794--2801. \url{https://doi.org/10.1112/blms.13101}, \url{https://arxiv.org/abs/2305.02653}
+\bibitem{Grimmett} \raggedright G.~R.~Grimmett, \emph{The Potts and random-cluster models}, in: Handbook of the Tutte Polynomial and Related Topics, CRC Press, 2022, 378--394. \url{https://arxiv.org/abs/1412.2522}
+\bibitem{GrimmettBook} \raggedright G.~Grimmett, \emph{The Random-Cluster Model}, Springer, 2006. \url{https://doi.org/10.1007/978-3-540-32891-9}
+\bibitem{Hammersley} \raggedright J.~M.~Hammersley, \emph{Percolation processes: lower bounds for the critical probability}, Ann. Math. Statist. \textbf{28} (1957), 790--795. \url{https://doi.org/10.1214/aoms/1177706894}
+\bibitem{Harris} \raggedright T.~E.~Harris, \emph{A lower bound for the critical probability in a certain percolation process}, Proc. Cambridge Philos. Soc. \textbf{56} (1960), 13--20. \url{https://doi.org/10.1017/S0305004100034241}
+\bibitem{Lebowitz} \raggedright J.~L.~Lebowitz, \emph{GHS and other inequalities}, Comm. Math. Phys. \textbf{35} (1974), 87--92. \url{https://doi.org/10.1007/BF01646608}
+\bibitem{Lieb} \raggedright E.~H.~Lieb, \emph{A refinement of Simon's correlation inequality}, Comm. Math. Phys. \textbf{77} (1980), 127--135. \url{https://doi.org/10.1007/BF01982712}
+\bibitem{Simon} \raggedright B.~Simon, \emph{Correlation inequalities and the decay of correlations in ferromagnets}, Comm. Math. Phys. \textbf{77} (1980), 111--126. \url{https://doi.org/10.1007/BF01982711}
+\bibitem{WuYang} \raggedright W.~Wu and S.~Yang, \emph{Continuity of the phase transition for the random-cluster model with $1<q<2$}, preprint, December 2026. \url{https://arxiv.org/abs/2612.37386}
+\bibitem{MathBrainRepo} \raggedright Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026, commit \texttt{1c676c4}. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} \raggedright Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}, commit \texttt{c21d1a2}.
+\bibitem{BrainFramework} \raggedright Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026, commit \texttt{f9dc6db}. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\section*{Table of notation}\phantomsection\label{app:notation}
+\begingroup\small\pdflinkmargin=0pt\relax\setlength{\tabcolsep}{9pt}\renewcommand{\arraystretch}{2.0}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.41\linewidth}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}}
+Symbol & Meaning & Section & Defined in\\ \hline
+\endhead
+$G=(V,E)$, $\rho_e$, $e$, $q$, $\phi_G$, $\omega$, $k(\omega)$ & graph; edge weights; an edge; cluster weight; random-cluster measure; set of open edges; number of clusters & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:model]{p.~\pageref*{par:model}}\\[4pt]
+$\con$, $\tau_G(u,v)$, $r$, $t$ & connection by open edges; connection probability; $q-1$ and $2-q$ & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:model]{p.~\pageref*{par:model}}\\[4pt]
+$W$, $x$, $y$, $w$ & separating set; the two separated vertices; a vertex of $W$ (a site) & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:W]{p.~\pageref*{par:W}}\\[4pt]
+$A$, $B$, $C$, $\tau_A$ & side of $x$; all other edges; a component; connection probability in $A$ & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:sides]{p.~\pageref*{par:sides}}\\[4pt]
+$z$, $D$, $s$ & centre of a star; a component of $C-z$; its attaching vertex & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[t:main]{Thm.~\ref*{t:main}}\\[4pt]
+$\pi$, $\beta$, $\phi_{A,\pi}$ & partition of $W$ by $B$; class joined to $y$; wired measure on $A$ & \hyperref[s:two]{\S\ref*{s:two}} & \hyperref[par:wired]{p.~\pageref*{par:wired}}\\[4pt]
+$\phi_A$, $\con_1$, $\con_2$, $k_1$, $k_2$ & measure on $A$; connection in the two copies; their cluster numbers & \hyperref[s:two]{\S\ref*{s:two}} & \hyperref[par:two]{p.~\pageref*{par:two}}\\[4pt]
+$g$, $\one$ & the counted difference; indicator of an event & \hyperref[s:two]{\S\ref*{s:two}} & \hyperref[e:g]{(\ref*{e:g})}\\[4pt]
+$s_i$, $\mu_0$, $\mu_i$, $\mu_*$ & terminals of a piece; weights of its terminal partitions & \hyperref[s:two]{\S\ref*{s:two}} & \hyperref[par:branch]{p.~\pageref*{par:branch}}\\[4pt]
+$P_0$, $P_1$, $P_2$, $P_3$, $P_*$, $Q$, $p$, $P^0$, $P^1$, $\Delta_j$ & partition probabilities; quadratic form; conditional probability that the next edge is open; laws given it; their differences & \hyperref[s:two]{\S\ref*{s:two}} & \hyperref[par:quad]{p.~\pageref*{par:quad}}\\[4pt]
+$S_j$, $\chi_j$ & sites and colour of a contact & \hyperref[s:two]{\S\ref*{s:two}} & \hyperref[par:contacts]{p.~\pageref*{par:contacts}}\\[4pt]
+$z$ & centre of a free star & \hyperref[s:two]{\S\ref*{s:two}} & \hyperref[par:freestar]{p.~\pageref*{par:freestar}}\\[4pt]
+$\Pi_1$, $\Pi_2$ & background partitions of the sites & \hyperref[s:two]{\S\ref*{s:two}} & \hyperref[par:bg]{p.~\pageref*{par:bg}}\\[4pt]
+$o$, $K$, $U$ & class containing $\beta$; its component; contacts of colour $1$ & \hyperref[s:contacts]{\S\ref*{s:contacts}} & \hyperref[par:graph]{p.~\pageref*{par:graph}}\\[4pt]
+$d_v$, $d$, $f$ & sites used at $v$ and in total; number of full vertices & \hyperref[s:contacts]{\S\ref*{s:contacts}} & \hyperref[par:count]{p.~\pageref*{par:count}}\\[4pt]
+$\gamma(U)$ & score of a set of contacts & \hyperref[s:contacts]{\S\ref*{s:contacts}} & \hyperref[par:gamma]{p.~\pageref*{par:gamma}}\\[4pt]
+$\Phi(K)$ & weighted sum of the scores & \hyperref[s:contacts]{\S\ref*{s:contacts}} & \hyperref[e:phi]{(\ref*{e:phi})}\\[4pt]
+$I$, $s_0$, $R_0$, $X_0$, $Y_0$, $R$, $X$, $Y$, $\Lambda_1$, $\Lambda_2$, $w_z$ & initial target class; marked leaf; sites of clusters before and after the leaf edges; sites of the clusters of $z$; weight without the root & \hyperref[s:stars]{\S\ref*{s:stars}} & \hyperref[par:star]{p.~\pageref*{par:star}}\\[4pt]
+$N$, $b$, $\varepsilon_1$, $\varepsilon_2$, $\eta$, $g_0$ & common sites; indicator that $x$ reaches $\beta$; indicators for $z$; value without the root & \hyperref[s:stars]{\S\ref*{s:stars}} & \hyperref[par:star]{p.~\pageref*{par:star}}\\[4pt]
+$\delta$, $\zeta$, $\lambda$ & gain of a colour $2$ root; indicator of the marked leaf in colour $1$; coefficient & \hyperref[s:stars]{\S\ref*{s:stars}} & \hyperref[par:root]{p.~\pageref*{par:root}}\\[4pt]
+$\Delta$ & the remainder & \hyperref[s:stars]{\S\ref*{s:stars}} & \hyperref[e:Delta]{(\ref*{e:Delta})}\\[4pt]
+$m$, $S$, $\Psi$, $n(S)$ & leaves ending in $Y_0$; those of colour $1$; lower bound; merged clusters & \hyperref[s:stars]{\S\ref*{s:stars}} & \hyperref[par:S]{p.~\pageref*{par:S}}\\[4pt]
+$M_m$ & mean under the product law & \hyperref[s:stars]{\S\ref*{s:stars}} & \hyperref[par:Mm]{p.~\pageref*{par:Mm}}\\[4pt]
+$m_1,\dots,m_4$ & the four marked vertices & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[e:even]{(\ref*{e:even})}\\[4pt]
+$G_1$, $G_2$, $u$, $v$, $a$, $b$, $a'$, $b'$ & glued graphs; shared vertices; marks on the two sides & \hyperref[s:even]{\S\ref*{s:even}} & \hyperref[par:glue]{p.~\pageref*{par:glue}}\\[4pt]
+$\theta$, $\ell$, $J$, $H$, $\Xi$, $p_{iu}$, $p_{iv}$, $p_{iuv}$, $L$, $M$, $Z$, $K_{ij}$ & one-side probabilities and their combinations; normalising factor; cross connection & \hyperref[s:even]{\S\ref*{s:even}} & \hyperref[par:probs]{p.~\pageref*{par:probs}}\\[4pt]
+$\alpha$, $\alpha_2$, $\alpha_3$, $\mathbf{e}_1$, $\mathbf{e}_2$, $\mathbf{e}_3$ & coefficients in the basis; basis vectors & \hyperref[s:even]{\S\ref*{s:even}} & \hyperref[par:basis]{p.~\pageref*{par:basis}}\\[4pt]
+$\Theta$ & difference of the two sides & \hyperref[s:even]{\S\ref*{s:even}} & \hyperref[par:theta]{p.~\pageref*{par:theta}}\\[4pt]
+$\kappa$ & value of $K$ for unequal types & \hyperref[s:even]{\S\ref*{s:even}} & \hyperref[par:kappa]{p.~\pageref*{par:kappa}}\\[4pt]
+$F$, $\rho_i$, $p_i$ & graph with the four marks; weights and probabilities of the new edges & \hyperref[s:three]{\S\ref*{s:three}} & \hyperref[par:ghost]{p.~\pageref*{par:ghost}}\\[4pt]
+$S$, $m(S)$, $a_i$, $b_i$, $a_{ij}$, $c_i$, $d_3$, $d_4$, $P$, $\Sigma$, $\mathcal{N}$, $\mathcal{D}$ & ends of open new edges; clusters met; connection probabilities; product and sum; numerator and denominator & \hyperref[s:three]{\S\ref*{s:three}} & \hyperref[par:S3]{p.~\pageref*{par:S3}}\\[4pt]
+$A'$ & side that contains $x$ & \hyperref[s:three]{\S\ref*{s:three}} & \hyperref[par:Aprime]{p.~\pageref*{par:Aprime}}\\[4pt]
+$D_i$ & normalisation when two sites are wired & \hyperref[s:three]{\S\ref*{s:three}} & \hyperref[par:Di]{p.~\pageref*{par:Di}}\\[4pt]
+$C_x$, $T$, $G'$, $\phi^T_{G'}$, $c$ & component of $x$ off $W$; cluster of $y$; unexplored graph; wired law; the exponent & \hyperref[s:open]{\S\ref*{s:open}} & \hyperref[par:wy]{p.~\pageref*{par:wy}}\\
+\end{longtable}
+\endgroup
+\end{document}

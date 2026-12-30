@@ -1,0 +1,237 @@
+{
+ "source": "42358f43db6b6a5658fa0f676ed5771720aa50fac143a4fa55239a3ba33fabbc",
+ "items": {
+  "70:m_2": {
+   "row": 0,
+   "reason": "Listed member of the terminal or mark family"
+  },
+  "70:m_3": {
+   "row": 0,
+   "reason": "Listed member of the terminal or mark family"
+  },
+  "70:q^{|W|-1}": {
+   "row": 0,
+   "reason": "A power of a listed quantity, nothing new"
+  },
+  "70:q^{k_1+k_2}": {
+   "row": 0,
+   "reason": "A power of a listed quantity, nothing new"
+  },
+  "70:w'": {
+   "row": 0,
+   "reason": "An index or a second name used locally in one argument"
+  },
+  "70:s_1": {
+   "row": 0,
+   "reason": "Listed member of the terminal or mark family"
+  },
+  "70:s_2": {
+   "row": 0,
+   "reason": "Listed member of the terminal or mark family"
+  },
+  "70:s_3": {
+   "row": 0,
+   "reason": "Listed member of the terminal or mark family"
+  },
+  "70:\\mu_1": {
+   "row": 0,
+   "reason": "Listed member of the terminal or mark family"
+  },
+  "70:\\mu_2": {
+   "row": 0,
+   "reason": "Listed member of the terminal or mark family"
+  },
+  "70:\\mu_3": {
+   "row": 0,
+   "reason": "Listed member of the terminal or mark family"
+  },
+  "70:q^2": {
+   "row": 0,
+   "reason": "A power of a listed quantity, nothing new"
+  },
+  "70:\\Delta_0": {
+   "row": 0,
+   "reason": "Same quantity as the listed one, other index"
+  },
+  "70:i": {
+   "row": 0,
+   "reason": "An index or a second name used locally in one argument"
+  },
+  "70:j": {
+   "row": 0,
+   "reason": "An index or a second name used locally in one argument"
+  },
+  "70:q^{k_1(\\emptyset)+k_2(\\emptyset)}": {
+   "row": 0,
+   "reason": "A power of a listed quantity, nothing new"
+  },
+  "70:d_o": {
+   "row": 0,
+   "reason": "Same quantity as the listed one, other index"
+  },
+  "70:\\mathrm{mixed}": {
+   "row": 0,
+   "reason": "An index or a second name used locally in one argument"
+  },
+  "70:U'": {
+   "row": 0,
+   "reason": "An index or a second name used locally in one argument"
+  },
+  "70:d_w": {
+   "row": 0,
+   "reason": "Same quantity as the listed one, other index"
+  },
+  "70:d_u": {
+   "row": 0,
+   "reason": "Same quantity as the listed one, other index"
+  },
+  "70:p^2": {
+   "row": 0,
+   "reason": "A power of a listed quantity, nothing new"
+  },
+  "70:p^m": {
+   "row": 0,
+   "reason": "A power of a listed quantity, nothing new"
+  },
+  "70:\\phi": {
+   "row": 0,
+   "reason": "The listed measure or probability on another graph"
+  },
+  "70:p_{au}": {
+   "row": 0,
+   "reason": "Same quantity as the listed one, other index"
+  },
+  "70:p_{bv}": {
+   "row": 0,
+   "reason": "Same quantity as the listed one, other index"
+  },
+  "70:p_{av}": {
+   "row": 0,
+   "reason": "Same quantity as the listed one, other index"
+  },
+  "70:p_{bu}": {
+   "row": 0,
+   "reason": "Same quantity as the listed one, other index"
+  },
+  "70:p_{auv}": {
+   "row": 0,
+   "reason": "Same quantity as the listed one, other index"
+  },
+  "70:p_{buv}": {
+   "row": 0,
+   "reason": "Same quantity as the listed one, other index"
+  },
+  "70:\\tau": {
+   "row": 0,
+   "reason": "The listed measure or probability on another graph"
+  },
+  "70:p'_{ju}": {
+   "row": 0,
+   "reason": "Primed copy of a listed quantity, for the second graph"
+  },
+  "70:p'_{jv}": {
+   "row": 0,
+   "reason": "Primed copy of a listed quantity, for the second graph"
+  },
+  "70:p'_{juv}": {
+   "row": 0,
+   "reason": "Primed copy of a listed quantity, for the second graph"
+  },
+  "70:\\theta'": {
+   "row": 0,
+   "reason": "Primed copy of a listed quantity, for the second graph"
+  },
+  "70:J'": {
+   "row": 0,
+   "reason": "Primed copy of a listed quantity, for the second graph"
+  },
+  "70:\\Xi'": {
+   "row": 0,
+   "reason": "Primed copy of a listed quantity, for the second graph"
+  },
+  "70:H'": {
+   "row": 0,
+   "reason": "Primed copy of a listed quantity, for the second graph"
+  },
+  "70:L'": {
+   "row": 0,
+   "reason": "Primed copy of a listed quantity, for the second graph"
+  },
+  "70:M'": {
+   "row": 0,
+   "reason": "Primed copy of a listed quantity, for the second graph"
+  },
+  "70:t^2": {
+   "row": 0,
+   "reason": "A power of a listed quantity, nothing new"
+  },
+  "70:p'_{a'uv}": {
+   "row": 0,
+   "reason": "Primed copy of a listed quantity, for the second graph"
+  },
+  "70:p'_{b'uv}": {
+   "row": 0,
+   "reason": "Primed copy of a listed quantity, for the second graph"
+  },
+  "70:m'": {
+   "row": 0,
+   "reason": "An index or a second name used locally in one argument"
+  },
+  "70:\\tau_F": {
+   "row": 0,
+   "reason": "The listed measure or probability on another graph"
+  },
+  "70:s_j": {
+   "row": 0,
+   "reason": "Listed member of the terminal or mark family"
+  },
+  "70:s_k": {
+   "row": 0,
+   "reason": "Listed member of the terminal or mark family"
+  },
+  "70:\\phi_F": {
+   "row": 0,
+   "reason": "The listed measure or probability on another graph"
+  },
+  "70:p_j": {
+   "row": 0,
+   "reason": "Same quantity as the listed one, other index"
+  },
+  "70:p_k": {
+   "row": 0,
+   "reason": "Same quantity as the listed one, other index"
+  },
+  "70:\\phi_{A',\\pi}": {
+   "row": 0,
+   "reason": "The listed measure or probability on another graph"
+  },
+  "70:a_j": {
+   "row": 0,
+   "reason": "Same quantity as the listed one, other index"
+  },
+  "70:a_k": {
+   "row": 0,
+   "reason": "Same quantity as the listed one, other index"
+  },
+  "70:c_j": {
+   "row": 0,
+   "reason": "Same quantity as the listed one, other index"
+  },
+  "70:c_k": {
+   "row": 0,
+   "reason": "Same quantity as the listed one, other index"
+  },
+  "70:b_j": {
+   "row": 0,
+   "reason": "Same quantity as the listed one, other index"
+  },
+  "70:b_k": {
+   "row": 0,
+   "reason": "Same quantity as the listed one, other index"
+  },
+  "70:\\phi_{G'}": {
+   "row": 0,
+   "reason": "The listed measure or probability on another graph"
+  }
+ }
+}
